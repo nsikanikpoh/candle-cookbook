@@ -1,0 +1,343 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>CodePipeline + Jenkins Build - Candle Cookbook</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Candle Cookbook</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="automate-binary-builds-with-jenkins--codepipeline"><a class="header" href="#automate-binary-builds-with-jenkins--codepipeline">Automate Binary Builds with Jenkins + CodePipeline</a></h1>
+<h2 id="prerequisites"><a class="header" href="#prerequisites">Prerequisites</a></h2>
+<ul>
+<li>Complete the <a href="./hello-aws.html">Hello, Candle! on AWS</a> tutorial to setup your EC2 Instance, S3 Bucket and Candle-EC2 IAM User.</li>
+<li>A <a href="https://github.com/join">Github Account</a></li>
+<li>An <a href="https://portal.aws.amazon.com/billing/signup">AWS Account</a></li>
+</ul>
+<h2 id="add-permissions-to-candle-ec2-iam-role"><a class="header" href="#add-permissions-to-candle-ec2-iam-role">Add Permissions to Candle-EC2 IAM Role</a></h2>
+<ol>
+<li>From AWS IAM Console &gt;&gt; Users &gt;&gt; Candle-EC2 &gt;&gt; Add permissions &gt;&gt; Attach existing policies directly</li>
+<li>Add <code>AWSCodePipelineCustomActionAccess</code> policy &gt;&gt; Save changes</li>
+</ol>
+<h2 id="integrate-jenkins-with-codepipeline"><a class="header" href="#integrate-jenkins-with-codepipeline">Integrate Jenkins with CodePipeline</a></h2>
+<p><strong>Add Security Group to EC2</strong></p>
+<ol>
+<li>From EC2 landing page &gt;&gt; Network &amp; Security &gt;&gt; Security Groups</li>
+<li>Create Security Group &gt;&gt; Name: "WebConnectEC2" &gt;&gt; Description: "Allow SSH and HTTP traffic to EC2"</li>
+<li>Add the following inbound rules. NB: Source = "Anywhere" is not recommended for production environments.</li>
+</ol>
+<p><img src="../assets/aws/jenkins-pipeline/aws-ec2-security-group.png" alt="image" /></p>
+<ol start="4">
+<li>Click EC2 instance &gt;&gt; Actions &gt;&gt; Networking &gt;&gt; Change Security Groups &gt;&gt; Select "WebConnectEC2" &gt;&gt; Save</li>
+</ol>
+<p><strong>Install Jenkins on EC2</strong></p>
+<pre><code># Get Jenkins files
+curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | sudo tee \
+  /usr/share/keyrings/jenkins-keyring.asc &gt; /dev/null
+echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+  https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
+  /etc/apt/sources.list.d/jenkins.list &gt; /dev/null
+
+# Install Jenkins
+sudo apt-get update \
+  &amp;&amp;
+sudo apt-get install jenkins
+
+# Check install
+jenkins --version
+
+# Allow Jenkins service to start at boot
+sudo systemctl enable jenkins
+
+# Launch Jenkins
+sudo systemctl start jenkins
+</code></pre>
+<p><strong>Create Jenkins Admin/Login to Jenkins</strong></p>
+<ol>
+<li>Click EC2 instance &gt;&gt; Details &gt;&gt; Copy EC2 Public IPv4 DNS</li>
+<li>From browser navigate to http://&lt;EC2_public_ipv4_address&gt;:8080/</li>
+<li>From EC2 SSH terminal &gt;&gt; <code>sudo cat /var/lib/jenkins/secrets/initialAdminPassword</code> &gt;&gt; Copy password</li>
+<li>Paste password into Jenkins &gt;&gt; Continue &gt;&gt; Install suggested plugins</li>
+<li>Create admin user (suggested username: admin) &gt;&gt; Save and Continue</li>
+<li>Instance Configuration &gt;&gt; Not Now</li>
+</ol>
+<p><em>Gotchas</em></p>
+<p>To clean install Jenkins</p>
+<pre><code>sudo apt-get remove --purge jenkins
+rm -rf /var/lib/jenkins
+</code></pre>
+<p><strong>Create Jenkins Build Project</strong></p>
+<ol>
+<li>From Jenkins dashboard &gt;&gt; New Item &gt;&gt; Enter item name: "CandlePipeline" &gt;&gt; Select "Freestyle project" &gt;&gt; OK</li>
+<li>General &gt;&gt; Check "Execute concurrent builds if necessary"</li>
+<li>Source Code Management &gt;&gt; Check AWS CodePipeline</li>
+<li>From AWS IAM &gt;&gt; Users &gt;&gt; Candle-EC2 &gt;&gt; create second access key "Jenkins" &gt;&gt; Add to Jenkins Build AWS Config</li>
+<li>Category &gt;&gt; Build</li>
+<li>Provider: Jenkins</li>
+<li>Build Triggers &gt;&gt; Check "Poll SCM" &gt;&gt; Schedule: * * * * *</li>
+<li>Build Steps &gt;&gt; Add build step &gt;&gt; Execute shell &gt;&gt; Add command:</li>
+</ol>
+<pre><code>ls
+export PATH=/usr/local/cuda-11.8/bin:$PATH
+export PATH=/home/ubuntu/.cargo/bin:$PATH
+. "/home/ubuntu/.cargo/env"
+rustc --version
+cargo --version
+nvcc --version
+whereis cudnn.h
+nvidia-smi
+cargo build --example quantized --features cuda,cudnn --release
+cargo build --example falcon --features cuda,cudnn --release
+</code></pre>
+<ol start="9">
+<li>Post-build Actions &gt;&gt; Add post-build action &gt;&gt; AWS CodePipeline Publisher</li>
+<li>Output location &gt;&gt; Add &gt;&gt; Artifact Location: /target/release/examples &gt;&gt; Artifact Name: BuildArtifact</li>
+</ol>
+<p><strong>Create CodePipeline Project</strong></p>
+<ol>
+<li>AWS CodePipeline Console &gt;&gt; Create pipeline &gt;&gt; Pipeline name: "CandlePipeline" &gt;&gt; Check "New service role"</li>
+<li>Advanced Settings &gt;&gt; Custom location &gt;&gt; Bucket: "my-candle-binaries" &gt;&gt; Default AWS Managed Key &gt;&gt; Next</li>
+<li>Source provider &gt;&gt; Github (Version 2) &gt;&gt; Follow instructions to create Github Connection</li>
+<li>Uncheck "Start the pipeline on source code change"</li>
+<li>Repository name: huggingface/candle &gt;&gt; Branch Name: main &gt;&gt; Output artifact format:CodePipeline Default &gt;&gt; Next</li>
+<li>Build Provider &gt;&gt; Add Jenkins</li>
+<li>Provider Name: Jenkins <strong>NB: Must match Jenkins Build Project!</strong></li>
+<li>Server URL: http://&lt;EC2_public_ipv4_address&gt;:8080/</li>
+<li>Project Name: CandlePipeline <strong>NB: Must match Jenkins Build Project!</strong> &gt;&gt; Next</li>
+<li>Skip deploy stage &gt;&gt; Skip</li>
+<li>Review &gt;&gt; Create pipeline</li>
+<li>The first build will run automatically. Subsequent builds can be triggered using "Release change" button.</li>
+</ol>
+<h2 id="download-binaries"><a class="header" href="#download-binaries">Download Binaries</a></h2>
+<ol>
+<li>AWS S3 Console &gt;&gt; my-candle-binaries &gt;&gt; CandlePipeline/ &gt;&gt; BuildArtif/</li>
+<li>Order by "Last modified" &gt;&gt; Download latest zip</li>
+</ol>
+<p><strong>⚠️ IMPORTANT: Terminate any AWS resources to prevent unexpected charges.</strong></p>
+<h2 id="references"><a class="header" href="#references">References</a></h2>
+<ul>
+<li><a href="https://www.jenkins.io/doc/book/installing/linux/#debianubuntu">Install Jenkins to EC2</a></li>
+<li><a href="https://www.jenkins.io/doc/tutorials/tutorial-for-installing-jenkins-on-AWS/#installing-and-configuring-jenkins">Jenkins on EC2</a></li>
+<li><a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/tutorials-four-stage-pipeline.html#tutorials-four-stage-pipeline-prerequisites-jenkins-iam-role/">Jenkins + AWS Codepipeline</a></li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../aws/hello-aws.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../aws/aws-cli.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../aws/hello-aws.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../aws/aws-cli.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
